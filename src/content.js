@@ -1,10 +1,10 @@
 const content = {
   brand: {
     name: '관리비 안심',
-    tagline: '난방 효율을 살펴보고, 개선 방향을 찾아요',
+    tagline: '난방 효율 진단 서비스',
   },
   navigation: {
-    label: '주요 메뉴',
+    label: '페이지 메뉴',
     links: [
       { label: '고객의 고민', href: '#concerns' },
       { label: '서비스 소개', href: '#service' },
@@ -20,6 +20,8 @@ const content = {
     button: '서비스 알아보기',
     buttonHref: '#service',
     note: '난방비가 잘 쓰이고 있는지 궁금한 마음에서 시작합니다.',
+    visualLabel: '난방 효율을 살펴봐요',
+    visualCaption: '우리 집 난방',
   },
   concerns: {
     id: 'concerns',
@@ -41,7 +43,8 @@ const content = {
       { number: '01', title: '효율 진단', description: '난방이 효율적으로 이뤄지고 있는지 살펴봅니다.' },
       { number: '02', title: '개선 방향 제안', description: '진단 결과를 바탕으로 난방 개선 방향을 제안합니다.' },
     ],
-    note: '진단을 통해 난방 효율에 대한 궁금증을 확인할 수 있도록 돕습니다.',
+    note: '난방 효율에 대한 궁금증을 확인할 수 있도록 돕습니다.',
+    visualLabel: '난방 효율 진단',
   },
   process: {
     id: 'process',
@@ -68,7 +71,7 @@ const content = {
   },
   accessibility: {
     brandLink: '관리비 안심 홈으로 이동',
-    decorative: '장식 이미지',
+    decorative: '집 모양으로 난방 효율 서비스를 표현한 장식 이미지',
   },
 };
 

@@ -13,12 +13,36 @@ function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>;
 }
 
-function SectionHeading({ eyebrow, title, description }) {
+function SectionHeading({ eyebrow, title, description, id }) {
   return (
     <div className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description && <p className="section-description">{description}</p>}
+    </div>
+  );
+}
+
+function HomeIllustration() {
+  return (
+    <div className="hero-art" role="img" aria-label={content.accessibility.decorative}>
+      <div className="art-orbit art-orbit--outer" />
+      <div className="art-orbit art-orbit--inner" />
+      <div className="art-sun" />
+      <div className="art-home">
+        <div className="home-roof" />
+        <div className="home-body">
+          <div className="home-window" />
+          <div className="home-door" />
+          <div className="home-window" />
+        </div>
+        <div className="home-base" />
+      </div>
+      <div className="heat-wave heat-wave--one" />
+      <div className="heat-wave heat-wave--two" />
+      <div className="heat-wave heat-wave--three" />
+      <div className="art-label art-label--top"><span />{content.hero.visualLabel}</div>
+      <div className="art-label art-label--bottom">{content.hero.visualCaption}</div>
     </div>
   );
 }
@@ -50,30 +74,12 @@ function App() {
             </a>
             <p className="hero-note">{content.hero.note}</p>
           </div>
-          <div className="hero-art" role="img" aria-label={content.accessibility.decorative}>
-            <div className="art-orbit art-orbit--outer" />
-            <div className="art-orbit art-orbit--inner" />
-            <div className="art-sun" />
-            <div className="art-home">
-              <div className="home-roof" />
-              <div className="home-body">
-                <div className="home-window home-window--left" />
-                <div className="home-door" />
-                <div className="home-window home-window--right" />
-              </div>
-              <div className="home-base" />
-            </div>
-            <div className="heat-wave heat-wave--one" />
-            <div className="heat-wave heat-wave--two" />
-            <div className="heat-wave heat-wave--three" />
-            <div className="art-label art-label--top"><span />{content.brand.tagline}</div>
-            <div className="art-label art-label--bottom">{content.concerns.cards[1].title} {content.concerns.cards[1].description}</div>
-          </div>
+          <HomeIllustration />
         </section>
 
         <section className="concerns section-pad" id={content.concerns.id} aria-labelledby="concerns-title">
           <div className="section-shell">
-            <SectionHeading eyebrow={content.concerns.eyebrow} title={content.concerns.title} description={content.concerns.description} />
+            <SectionHeading id="concerns-title" eyebrow={content.concerns.eyebrow} title={content.concerns.title} description={content.concerns.description} />
             <div className="concern-grid">
               {content.concerns.cards.map((card) => (
                 <article className="concern-card" key={card.number}>
@@ -90,7 +96,7 @@ function App() {
         <section className="service section-pad" id={content.service.id} aria-labelledby="service-title">
           <div className="section-shell service-layout">
             <div className="service-copy">
-              <SectionHeading eyebrow={content.service.eyebrow} title={content.service.title} description={content.service.description} />
+              <SectionHeading id="service-title" eyebrow={content.service.eyebrow} title={content.service.title} description={content.service.description} />
               <p className="service-note"><span className="note-mark" aria-hidden="true">✓</span>{content.service.note}</p>
             </div>
             <div className="service-points">
@@ -108,7 +114,7 @@ function App() {
                 <div className="visual-dot visual-dot--one" />
                 <div className="visual-dot visual-dot--two" />
                 <div className="visual-dot visual-dot--three" />
-                <span className="visual-caption">{content.service.points[0].title}</span>
+                <span className="visual-caption">{content.service.visualLabel}</span>
               </div>
             </div>
           </div>
@@ -116,7 +122,7 @@ function App() {
 
         <section className="process section-pad" id={content.process.id} aria-labelledby="process-title">
           <div className="section-shell">
-            <SectionHeading eyebrow={content.process.eyebrow} title={content.process.title} description={content.process.description} />
+            <SectionHeading id="process-title" eyebrow={content.process.eyebrow} title={content.process.title} description={content.process.description} />
             <div className="process-grid">
               {content.process.steps.map((step, index) => (
                 <article className="process-card" key={step.number}>
