@@ -1,17 +1,3 @@
-:root {
-  --primary: #1F6B63;
-  --primary-dark: #174D48;
-  --primary-soft: #E8F2EF;
-  --ink: #20302D;
-  --muted: #64736F;
-  --paper: #FFFFFF;
-  --surface: #F7F9F7;
-  --surface-warm: #F3F4EC;
-  --line: #E1E8E4;
-  --accent: #C8D9A4;
-  --shadow: #DCE7E2;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 body {
