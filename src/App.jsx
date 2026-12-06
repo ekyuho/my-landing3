@@ -13,9 +13,9 @@ function BrandMark() {
   return <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>;
 }
 
-function SectionHeading({ eyebrow, title, description, light = false }) {
+function SectionHeading({ eyebrow, title, description }) {
   return (
-    <div className={`section-heading${light ? ' section-heading--light' : ''}`}>
+    <div className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       {description && <p className="section-description">{description}</p>}
@@ -27,30 +27,30 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home" aria-label={content.brand.name}>
+        <a className="brand" href="#home" aria-label={content.accessibility.brandLink}>
           <BrandMark />
           <span>{content.brand.name}</span>
         </a>
-        <nav className="main-nav" aria-label="주요 메뉴">
-          {content.navigation.map((item) => (
+        <nav className="main-nav" aria-label={content.navigation.label}>
+          {content.navigation.links.map((item) => (
             <a key={item.href} href={item.href}>{item.label}</a>
           ))}
         </nav>
-        <a className="header-cta" href="#closing">{content.hero.button}<ArrowIcon /></a>
+        <a className="header-cta" href={content.hero.buttonHref}>{content.navigation.action}<ArrowIcon /></a>
       </header>
 
       <main>
-        <section className="hero section-shell" id="home">
+        <section className="hero section-shell" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-dot" />{content.hero.eyebrow}</p>
-            <h1>{content.hero.title}</h1>
+            <h1 id="hero-title">{content.hero.title}</h1>
             <p className="hero-description">{content.hero.description}</p>
             <a className="button button--primary" href={content.hero.buttonHref}>
               {content.hero.button}<ArrowIcon />
             </a>
             <p className="hero-note">{content.hero.note}</p>
           </div>
-          <div className="hero-art" aria-hidden="true">
+          <div className="hero-art" role="img" aria-label={content.accessibility.decorative}>
             <div className="art-orbit art-orbit--outer" />
             <div className="art-orbit art-orbit--inner" />
             <div className="art-sun" />
@@ -71,7 +71,7 @@ function App() {
           </div>
         </section>
 
-        <section className="concerns section-pad" id={content.concerns.id}>
+        <section className="concerns section-pad" id={content.concerns.id} aria-labelledby="concerns-title">
           <div className="section-shell">
             <SectionHeading eyebrow={content.concerns.eyebrow} title={content.concerns.title} description={content.concerns.description} />
             <div className="concern-grid">
@@ -87,11 +87,11 @@ function App() {
           </div>
         </section>
 
-        <section className="service section-pad" id={content.service.id}>
+        <section className="service section-pad" id={content.service.id} aria-labelledby="service-title">
           <div className="section-shell service-layout">
             <div className="service-copy">
               <SectionHeading eyebrow={content.service.eyebrow} title={content.service.title} description={content.service.description} />
-              <p className="service-note"><span className="note-mark">✓</span>{content.service.note}</p>
+              <p className="service-note"><span className="note-mark" aria-hidden="true">✓</span>{content.service.note}</p>
             </div>
             <div className="service-points">
               {content.service.points.map((point) => (
@@ -114,7 +114,7 @@ function App() {
           </div>
         </section>
 
-        <section className="process section-pad" id={content.process.id}>
+        <section className="process section-pad" id={content.process.id} aria-labelledby="process-title">
           <div className="section-shell">
             <SectionHeading eyebrow={content.process.eyebrow} title={content.process.title} description={content.process.description} />
             <div className="process-grid">
@@ -130,12 +130,12 @@ function App() {
           </div>
         </section>
 
-        <section className="closing section-pad" id={content.closing.id}>
+        <section className="closing section-pad" id={content.closing.id} aria-labelledby="closing-title">
           <div className="closing-inner section-shell">
             <div className="closing-orb closing-orb--one" aria-hidden="true" />
             <div className="closing-orb closing-orb--two" aria-hidden="true" />
             <p className="eyebrow">{content.closing.eyebrow}</p>
-            <h2>{content.closing.title}</h2>
+            <h2 id="closing-title">{content.closing.title}</h2>
             <p className="closing-description">{content.closing.description}</p>
             <a className="button button--light" href={content.closing.buttonHref}>{content.closing.button}<ArrowIcon /></a>
           </div>
@@ -143,9 +143,11 @@ function App() {
       </main>
 
       <footer className="site-footer section-shell">
-        <a className="brand brand--footer" href="#home"><BrandMark /><span>{content.brand.name}</span></a>
+        <a className="brand brand--footer" href="#home" aria-label={content.accessibility.brandLink}>
+          <BrandMark /><span>{content.brand.name}</span>
+        </a>
         <p>{content.footer.note}</p>
-        <a className="back-top" href="#home">맨 위로 ↑</a>
+        <a className="back-top" href="#home">{content.footer.backToTop} ↑</a>
       </footer>
     </>
   );
