@@ -3,12 +3,16 @@ const content = {
     name: '관리비 안심',
     tagline: '난방 효율을 살펴보고, 개선 방향을 찾아요',
   },
-  navigation: [
-    { label: '고객의 고민', href: '#concerns' },
-    { label: '서비스 소개', href: '#service' },
-    { label: '이용 흐름', href: '#process' },
-    { label: '마무리', href: '#closing' },
-  ],
+  navigation: {
+    label: '주요 메뉴',
+    links: [
+      { label: '고객의 고민', href: '#concerns' },
+      { label: '서비스 소개', href: '#service' },
+      { label: '이용 흐름', href: '#process' },
+      { label: '마무리', href: '#closing' },
+    ],
+    action: '서비스 알아보기',
+  },
   hero: {
     eyebrow: '난방 효율 진단 서비스',
     title: '우리 집 난방,\n효율적으로 쓰이고 있을까요?',
@@ -19,7 +23,7 @@ const content = {
   },
   concerns: {
     id: 'concerns',
-    eyebrow: 'OUR QUESTION',
+    eyebrow: '고객의 고민',
     title: '겨울 난방비, 잘 쓰이고 있는지 궁금하신가요?',
     description: '매달 내는 관리비, 난방이 효율적으로 되고 있는지 알고 싶을 때가 있습니다.',
     cards: [
@@ -30,7 +34,7 @@ const content = {
   },
   service: {
     id: 'service',
-    eyebrow: 'HOW WE HELP',
+    eyebrow: '서비스 소개',
     title: '난방 효율을 살펴보고, 개선 방향을 찾아요',
     description: '관리비 안심은 IoT 기기를 활용해 난방 효율을 진단하고, 필요한 경우 개선 방향을 제안하는 서비스입니다.',
     points: [
@@ -41,7 +45,7 @@ const content = {
   },
   process: {
     id: 'process',
-    eyebrow: 'SIMPLE PROCESS',
+    eyebrow: '이용 흐름',
     title: '난방 효율을 살펴보는 세 단계',
     description: 'IoT 기기를 활용한 진단에서 개선 방향 제안까지 이어집니다.',
     steps: [
@@ -60,6 +64,11 @@ const content = {
   },
   footer: {
     note: '난방 효율을 진단하고, 필요한 개선 방향을 제안합니다.',
+    backToTop: '맨 위로',
+  },
+  accessibility: {
+    brandLink: '관리비 안심 홈으로 이동',
+    decorative: '장식 이미지',
   },
 };
 
